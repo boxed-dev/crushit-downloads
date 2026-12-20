@@ -1,5 +1,5 @@
-const version = 'f162a476e9badeeb'
-const assets = ["assets/app-icon-BzgBEXm3.svg","assets/index-8qbuKgUC.js","assets/index-BDhC91vd.css","assets/lilita-one-latin-400-normal-87r-Z-Re.woff2","assets/lilita-one-latin-400-normal-DXkechA3.woff","assets/nunito-cyrillic-ext-wght-normal-D4X5GqEv.woff2","assets/nunito-cyrillic-wght-normal-CY6AOgYE.woff2","assets/nunito-latin-ext-wght-normal-CXYtwYOx.woff2","assets/nunito-latin-wght-normal-BzFMHfZw.woff2","assets/nunito-vietnamese-wght-normal-U01xdrZh.woff2","assets/pip-Bj-ko4ed.mp3","assets/promo-DLVrppgp.html","font-licenses.txt","index.html","logo.svg","pip.svg","star.svg"]
+const version = '6df37148212dd824'
+const assets = ["assets/app-icon-BzgBEXm3.svg","assets/index-BDhC91vd.css","assets/index-Dokg2mqs.js","assets/lilita-one-latin-400-normal-87r-Z-Re.woff2","assets/lilita-one-latin-400-normal-DXkechA3.woff","assets/nunito-cyrillic-ext-wght-normal-D4X5GqEv.woff2","assets/nunito-cyrillic-wght-normal-CY6AOgYE.woff2","assets/nunito-latin-ext-wght-normal-CXYtwYOx.woff2","assets/nunito-latin-wght-normal-BzFMHfZw.woff2","assets/nunito-vietnamese-wght-normal-U01xdrZh.woff2","assets/pip-Bj-ko4ed.mp3","assets/promo-hrpYbimT.html","font-licenses.txt","index.html","logo.svg","pip.svg","star.svg"]
 // The web build prepends the exact list of public game files and a content hash.
 const root = self.registration.scope
 const prefix = 'crushit-assets-' + root + '-'
@@ -43,7 +43,7 @@ self.addEventListener('fetch', (event) => {
       if (key !== root) return cached
       // Prefer fresh HTML but start the cached game if the host fails or stalls.
       const controller = new AbortController()
-      const timer = setTimeout(() => controller.abort(), 3500)
+      const timer = setTimeout(() => controller.abort(), 500)
       try {
         const live = await fetch(request, { signal: controller.signal, cache: 'no-cache' })
         return live.ok ? live : cached

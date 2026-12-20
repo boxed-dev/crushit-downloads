@@ -1,0 +1,66 @@
+name: CrushIt availability
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+permissions: {}
+concurrency: crushit-availability
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Check both public game routes and their critical assets
+        run: |
+          python3 - <<'PY'
+          from urllib.request import Request, urlopen
+          from urllib.parse import urljoin, urlsplit
+          from time import sleep
+          import re
+
+          permanent = 'https://boxed-dev.github.io/crushit-downloads/'
+          landing = 'https://blogllm.com/candy-crush'
+          tag = 'G-YYEE8M2P7W'
+
+          def get(url):
+              request = Request(url, headers={'User-Agent':'CrushIt-availability/1.0'})
+              with urlopen(request, timeout=12) as result:
+                  if result.status != 200:
+                      raise ValueError(f'{url} HTTP {result.status}')
+                  return result.read().decode('utf-8')
+
+          def check(base):
+              if base == landing:
+                  target = re.search(r"""var target = ['"](https://[^'"]+)['"]""", get(base))
+                  if not target:
+                      raise ValueError('Missing game redirect')
+                  base = target[1]
+                  if base != permanent and not urlsplit(base).hostname.endswith('.trycloudflare.com'):
+                      raise ValueError('Check the new destination before adding it to the monitor')
+              html = get(base)
+              if html.count('gtag/js?id=' + tag) != 1 or html.count("gtag('config', '" + tag + "')") != 1:
+                  raise ValueError('Missing or duplicate analytics tag')
+              for extension in ['js','css']:
+                  path = re.search(r'\./assets/index-[\w-]+\.' + extension, html)
+                  if not path:
+                      raise ValueError('Missing game ' + extension)
+                  content = get(urljoin(base, path[0]))
+                  if len(content) < 1000 or (extension == 'js' and (tag not in content or 'level_start' not in content)):
+                      raise ValueError('Invalid game asset or disabled gameplay events')
+              if 'crushit-assets-' not in get(urljoin(base, 'offline-worker.js')):
+                  raise ValueError('Missing offline game worker')
+              print('OK', base)
+
+          errors = []
+          for url in [permanent, landing]:
+              try:
+                  check(url)
+              except Exception:
+                  sleep(10)
+                  try:
+                      check(url)
+                  except Exception as exc:
+                      errors.append(f'{url} {exc}')
+          if errors:
+              raise SystemExit('\n'.join(errors))
+          PY

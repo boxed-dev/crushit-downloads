@@ -6,19 +6,19 @@
  <g id="ear"><ellipse rx="23" ry="49" fill="url(#fur)" stroke="#ca689a" stroke-width="3"/><ellipse rx="12" ry="37" fill="url(#pink)"/><path d="M-14 -24Q-10 -44 0 -43" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
  <g id="eyelet"><ellipse rx="10.8" ry="15" fill="url(#eye)"/><circle cx="-3.3" cy="-6" r="4.3" fill="white"/><circle cx="4" cy="5.6" r="2" fill="#ffddc6"/></g>
  <g id="paw"><path d="M-19 2Q-22 -19 0 -19Q22 -19 19 3Q19 17 2 17Q-17 19 -19 2" fill="url(#fur)" stroke="#cc7096" stroke-width="3"/><path d="M-6 15L-7 9M6 15L6 10" stroke="#efa3ad" stroke-width="3" stroke-linecap="round"/></g>
- <g id="pip">
+</defs>
+<g transform="rotate(-5 110 130)">
  <use href="#ear" transform="translate(66 54) rotate(-23)"/><use href="#ear" transform="translate(149 52) rotate(23)"/>
  <path d="M32 113C33 67 68 48 110 48S188 66 189 112C208 153 162 169 111 169S14 153 32 113" fill="url(#fur)" stroke="#c26992" stroke-width="3"/>
  <path d="M55 115Q89 92 110 115Q133 92 169 115L148 151H63Z" fill="#fffdf3" opacity=".65"/>
  <ellipse cx="57" cy="128" rx="14" ry="8" fill="#ff99b4"/><ellipse cx="165" cy="128" rx="14" ry="8" fill="#ff99b4"/>
- <use href="#eyelet" x="76" y="109"/><use href="#eyelet" x="145" y="109"/>
- <path d="M100 125Q110 121 121 125Q120 143 110 143Q100 142 100 125" fill="#6f2948"/><path d="M102 135Q109 129 118 135Q111 149 102 135" fill="#ff6d82"/>
+ <g class="pip-eyes"><use href="#eyelet" x="76" y="109"/><use href="#eyelet" x="145" y="109"/></g>
+ <g class="pip-mouth"><path d="M100 125Q110 121 121 125Q120 143 110 143Q100 142 100 125" fill="#6f2948"/><path d="M102 135Q109 129 118 135Q111 149 102 135" fill="#ff6d82"/></g>
  <path d="M104 116Q110 113 116 116Q110 127 104 116" fill="#853453"/>
  <path d="M56 126L54 130M63 126L61 130M163 126L161 130M170 126L168 130" stroke="#ffdee0" stroke-width="2.8" stroke-linecap="round"/>
  <g transform="translate(147 60) rotate(18)"><path d="M-1 0Q-2 -18 8 -23M0 -7Q-20 -7 -19 -20Q-2 -24 0 -7" fill="#8ad841" stroke="#49a85e" stroke-width="3"/>
  <circle r="14" fill="#ff3360" stroke="#be2c59" stroke-width="3"/><ellipse cx="-5" cy="-6" rx="5" ry="3" fill="white" transform="rotate(-20)"/></g>
  </g>
-</defs>
-<use href="#pip" transform="rotate(-5 110 130)"/>
+
 <use href="#paw" transform="translate(55 160) rotate(-14)"/><use href="#paw" transform="translate(164 159) rotate(14)"/>
 </svg>

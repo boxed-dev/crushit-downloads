@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com; img-src https://*.google-analytics.com">
+<!-- Keep the empty frame below the enhanced-measurement scroll threshold. -->
+<style>body { min-height: max(300vh, 1024px) }</style>
+<script>
+  // This document is created only after a real move and affirmative consent.
+  // Never import a remote tag into the game or its Android bridge.
+  const id = 'G-YYEE8M2P7W'
+  const tag = document.createElement('script')
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id
+  tag.referrerPolicy = 'no-referrer'
+  window.dataLayer = []
+  function gtag() { dataLayer.push(arguments) }
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    analytics_storage: 'granted'
+  })
+  gtag('set', {
+    send_page_view: false, allow_google_signals: false,
+    allow_ad_personalization_signals: false, cookie_prefix: 'stillwater',
+    cookie_expires: 0, page_title: 'Stillwater', page_referrer: '',
+    page_location: 'https://boxed-dev.github.io/crushit-downloads/stillwater/'
+  })
+  gtag('config', id, { send_page_view: false })
+  gtag('js', new Date())
+  tag.onload = () => {
+    gtag('event', 'stillwater_played', {
+      send_to: id, event_callback: () => {
+        if (parent === window) document.title = 'stillwater-counted'
+        else parent.postMessage('stillwater-counted', location.origin)
+      }
+    })
+  }
+  if (location.origin === 'https://count.invalid') document.head.append(tag)
+  else if (parent !== window) {
+    addEventListener('message', event => {
+      if (event.origin === location.origin && event.source === parent &&
+          event.data === 'stillwater-accepted' && !tag.isConnected) document.head.append(tag)
+    })
+  }
+</script>

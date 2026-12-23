@@ -1,0 +1,57 @@
+const version = '6183e69e69c5328c'
+const assets = ["index.html","manifest.webmanifest","icon-192.png","icon-512.png","844b12a3acbd-style.css","433a9d07b330-main.js"]
+// The web build prepends the exact list of public game files and a content hash.
+const root = self.registration.scope
+const prefix = 'crushit-assets-' + root + '-'
+const current = prefix + version
+// Some hosts redirect /index.html to /. A redirected cache response is
+// invalid for a navigation, so cache the canonical root directly.
+const urls = new Set(assets.map((file) => file === 'index.html' ? root : new URL(file, root).href))
+const entry = new URL('index.html', root).href
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    (async () => {
+      const cache = await caches.open(current)
+      const requests = Array.from(urls, (url) => new Request(url, { cache: 'reload' }))
+      await cache.addAll(requests)
+      await self.skipWaiting()
+    })(),
+  )
+})
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    (async () => {
+      for (const key of await caches.keys()) {
+        if (key.startsWith(prefix) && key !== current) await caches.delete(key)
+      }
+      await self.clients.claim()
+    })(),
+  )
+})
+self.addEventListener('fetch', (event) => {
+  const request = event.request
+  if (request.method !== 'GET') return
+  const url = new URL(request.url)
+  url.search = ''
+  url.hash = ''
+  const key = url.href === entry ? root : url.href
+  if (!urls.has(key)) return
+  event.respondWith(
+    (async () => {
+      const cached = await caches.match(key, { cacheName: current })
+      if (!cached) return fetch(request)
+      if (key !== root) return cached
+      // Prefer fresh HTML but start the cached game if the host fails or stalls.
+      const controller = new AbortController()
+      const timer = setTimeout(() => controller.abort(), 500)
+      try {
+        const live = await fetch(request, { signal: controller.signal, cache: 'no-cache' })
+        return live.ok ? live : cached
+      } catch {
+        return cached
+      } finally {
+        clearTimeout(timer)
+      }
+    })(),
+  )
+})
